@@ -15,7 +15,7 @@ pipeline {
     stage('build') {
       steps {
         script {
-          def phase = env.BRANCH_NAME == 'master' || env.BRANCH_NAME.startsWith("release/") ? 'deploy' : 'verify'
+          def phase = isReleasingBranch() ? 'deploy' : 'verify'
           maven cmd: phase
         }
         recordIssues tools: [eclipse()], qualityGates: [[threshold: 1, type: 'TOTAL']]
